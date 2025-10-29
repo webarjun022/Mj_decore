@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { FaFacebook, FaTwitter, FaInstagram, FaYoutube, FaMapMarkerAlt, FaPhone, FaEnvelope, FaWhatsapp } from 'react-icons/fa';
+import { FaFacebook, FaTwitter, FaInstagram, FaYoutube, FaMapMarkerAlt, FaPhone, FaEnvelope, FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -60,16 +60,6 @@ const Footer = () => {
                   Book Now
                 </Link>
               </li>
-              <li>
-                <Link href="/privacy-policy" className="text-gray-300 hover:text-gold transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="text-gray-300 hover:text-gold transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -82,7 +72,7 @@ const Footer = () => {
                 <span className="text-gray-300">Talegaon Dahabade,<br />Pune, Maharashtra-410507</span>
               </li>
               <li className="flex items-center space-x-3">
-                <FaPhone className="text-gold" />
+                <FaPhoneAlt className="text-gold" />
                 <a href="tel:+1234567890" className="text-gray-300 hover:text-gold transition-colors">
                   +91-7057472800
                 </a>
@@ -103,17 +93,6 @@ const Footer = () => {
             <p className="text-gray-400 text-sm mb-4 md:mb-0">
               &copy; {currentYear} Party Time Events. All rights reserved.
             </p>
-            <div className="flex space-x-6">
-              <Link href="/privacy" className="text-gray-400 hover:text-gold text-sm transition-colors">
-                Privacy Policy
-              </Link>
-              <Link href="/terms" className="text-gray-400 hover:text-gold text-sm transition-colors">
-                Terms of Service
-              </Link>
-              <Link href="/cookies" className="text-gray-400 hover:text-gold text-sm transition-colors">
-                Cookie Policy
-              </Link>
-            </div>
           </div>
         </div>
       </div>

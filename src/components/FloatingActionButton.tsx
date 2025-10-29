@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { FaPhone, FaWhatsapp, FaInstagram } from 'react-icons/fa';
+import { FaPhone, FaWhatsapp, FaInstagram, FaPhoneAlt } from 'react-icons/fa';
 
 export default function FloatingActionButton() {
   const [isOpen, setIsOpen] = useState(false);
@@ -41,7 +41,7 @@ export default function FloatingActionButton() {
             className="flex items-center justify-center w-12 h-12 rounded-full bg-green-600 text-white shadow-lg hover:bg-green-700 transition-all transform hover:scale-110"
             aria-label="Call"
           >
-            <FaPhone size={20} />
+            <FaPhoneAlt size={20} />
           </button>
         </>
       )}
@@ -50,7 +50,7 @@ export default function FloatingActionButton() {
         className={`flex items-center justify-center w-14 h-14 rounded-full bg-yellow-500 text-navy shadow-lg hover:bg-yellow-600 transition-all transform ${isOpen ? 'rotate-45' : ''}`}
         aria-label={isOpen ? 'Close menu' : 'Contact options'}
       >
-        <FaPhone size={24} className={isOpen ? 'rotate-180' : ''} />
+        <FaPhoneAlt size={24} className={isOpen ? 'rotate-90' : ''} />
       </button>
     </div>
   );

@@ -8,6 +8,28 @@ const Header = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  
+  // Close services dropdown when menu is closed
+  useEffect(() => {
+    if (!isMenuOpen) {
+      setIsServicesOpen(false);
+    }
+  }, [isMenuOpen]);
+  
+  // Close menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      if (isMenuOpen && !target.closest('.mobile-menu-container')) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isMenuOpen]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -132,20 +154,31 @@ const Header = () => {
           
           {/* Mobile menu button */}
           <button 
-            className="md:hidden text-white focus:outline-none"
+            className="md:hidden text-white focus:outline-none z-50"
             onClick={toggleMenu}
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
           >
             {isMenuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
           </button>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile Menu - Full Screen Drawer */}
         {isMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 bg-navy p-4 shadow-lg">
-            <nav className="flex flex-col space-y-4">
+          <div 
+            className="md:hidden fixed inset-0 bg-navy bg-opacity-95 z-50 overflow-y-auto pt-20 px-6 pb-10"
+            onClick={(e) => {
+              // Close menu if clicking on the backdrop
+              if (e.target === e.currentTarget) {
+                setIsMenuOpen(false);
+              }
+            }}
+          >
+            <div className="min-h-full flex flex-col">
+              <nav className="flex-1 flex flex-col justify-between">
+                <div className="space-y-1">
               <Link 
                 href="/" 
-                className="block py-2 px-4 text-gray-800 hover:bg-gray-100"
+                className="text-white hover:text-gold transition-colors py-2 block"
                 onClick={(e) => {
                   setIsMenuOpen(false);
                   if (window.location.pathname === '/') {
@@ -172,58 +205,17 @@ const Header = () => {
               >
                 About Us
               </Link>
-              <div className="border-t border-gray-700 pt-2">
-                <button 
-                  className="text-white hover:text-gold transition-colors py-2 flex items-center justify-between w-full text-left"
-                  onClick={() => setIsServicesOpen(!isServicesOpen)}
-                >
-                  <span>Our Services</span>
-                  <svg 
-                    className={`w-4 h-4 ml-2 transition-transform ${isServicesOpen ? 'transform rotate-180' : ''}`} 
-                    fill="none" 
-                    stroke="currentColor" 
-                    viewBox="0 0 24 24" 
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-                {isServicesOpen && (
-                  <div className="pl-4 mt-2 space-y-2">
-                    <Link 
-                      href="#birthday" 
-                      className="block text-gray-300 hover:text-gold transition-colors py-1"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      Birthday Parties
-                    </Link>
-                    <Link 
-                      href="#wedding" 
-                      className="block text-gray-300 hover:text-gold transition-colors py-1"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      Weddings
-                    </Link>
-                    <Link 
-                      href="#corporate" 
-                      className="block text-gray-300 hover:text-gold transition-colors py-1"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      Corporate Events
-                    </Link>
-                    <Link 
-                      href="#anniversary" 
-                      className="block text-gray-300 hover:text-gold transition-colors py-1"
-                      onClick={() => setIsMenuOpen(false)}
-                    >
-                      Anniversaries
-                    </Link>
-                  </div>
-                )}
-              </div>
               <Link 
-                href="/#gallery" 
-                className="text-white hover:text-gold transition-colors py-2 block"
+                href="/portfolio" 
+                className="text-white hover:text-gold transition-colors py-3 text-lg block"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Portfolio
+              </Link>
+              {/* Gallery Link */}
+              <Link 
+                href="/#gallery"
+                className="text-white hover:text-gold transition-colors py-3 text-lg block text-left border-t border-gray-700 pt-4"
                 onClick={(e) => {
                   setIsMenuOpen(false);
                   if (window.location.pathname === '/') {
@@ -237,16 +229,76 @@ const Header = () => {
               >
                 Gallery
               </Link>
-              <Link 
-                href="#book-now" 
-                className="bg-gold text-navy px-6 py-2 rounded-full font-medium text-center hover:bg-opacity-90 transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Book Now
-              </Link>
-            </nav>
-          </div>
-        )}
+              <div className="border-t border-gray-700 pt-2">
+                <button 
+                  className="text-white hover:text-gold transition-colors py-3 text-lg w-full text-left flex justify-between items-center"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsServicesOpen(!isServicesOpen);
+                  }}
+                >
+                  <span>Our Services</span>
+                  <svg 
+                    className={`w-5 h-5 transition-transform ${isServicesOpen ? 'transform rotate-180' : ''}`} 
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                
+                <div 
+                  className={`overflow-hidden transition-all duration-300 ease-in-out ${isServicesOpen ? 'max-h-60' : 'max-h-0'}`}
+                >
+                  <div className="pl-4 py-2 space-y-3">
+                    <Link 
+                      href="/services/birthday" 
+                      className="block text-gray-300 hover:text-gold transition-colors py-2 text-lg"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Birthday Parties
+                    </Link>
+                    <Link 
+                      href="/services/wedding" 
+                      className="block text-gray-300 hover:text-gold transition-colors py-2 text-lg"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Weddings
+                    </Link>
+                    <Link 
+                      href="/services/corporate" 
+                      className="block text-gray-300 hover:text-gold transition-colors py-2 text-lg"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Corporate Events
+                    </Link>
+                    <Link 
+                      href="/services/anniversary" 
+                      className="block text-gray-300 hover:text-gold transition-colors py-2 text-lg"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      Anniversaries
+                    </Link>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Contact/Book Now Button */}
+              <div className="mt-6 pt-4 border-t border-gray-700">
+                <Link 
+                  href="#book-now" 
+                  className="block w-full bg-gold text-navy px-6 py-3 rounded-full font-medium hover:bg-opacity-90 transition-colors text-center text-lg"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Book Now
+                </Link>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+    )}
       </div>
 
       {/* Floating Social Icons */}
