@@ -104,9 +104,12 @@ const About = () => {
             <div className="absolute inset-0 bg-gradient-to-br from-gold/5 to-navy/5 rounded-2xl -rotate-1 group-hover:rotate-0 transition-transform duration-500" />
             <div className="relative h-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white transform group-hover:-translate-y-2 transition-all duration-500">
               <img
-                src="/images/about2.png"
+                src="/optimized-images/about2.webp"
                 alt="MJ Decor Event Setup"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+                width={800}
+                height={500}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
               <div className="absolute bottom-0 left-0 p-8 text-white">

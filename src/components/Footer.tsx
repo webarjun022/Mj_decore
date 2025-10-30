@@ -73,13 +73,13 @@ const Footer = () => {
               </li>
               <li className="flex items-center space-x-3">
                 <FaPhoneAlt className="text-gold" />
-                <a href="tel:+1234567890" className="text-gray-300 hover:text-gold transition-colors">
+                <a href="tel:+91-7057472800" className="text-gray-300 hover:text-gold transition-colors">
                   +91-7057472800
                 </a>
               </li>
               <li className="flex items-center space-x-3">
                 <FaEnvelope className="text-gold" />
-                <a href="mailto:info@partytimeevents.com" className="text-gray-300 hover:text-gold transition-colors">
+                <a href="mailto:mjdecorr25@gmail.com" className="text-gray-300 hover:text-gold transition-colors">
                   mjdecorr25@gmail.com
                 </a>
               </li>
@@ -91,7 +91,7 @@ const Footer = () => {
         <div className="border-t border-gray-700 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-400 text-sm mb-4 md:mb-0">
-              &copy; {currentYear} Party Time Events. All rights reserved.
+              &copy; {currentYear} Mj Decor. All rights reserved.
             </p>
           </div>
         </div>

@@ -88,6 +88,30 @@ const portfolioItems: PortfolioItem[] = [
     category: 'wedding',
     image: '/images/event1.jpg', // Reusing event1.jpg as event3 is missing
     aspect: 'portrait',
+  },
+  {
+    id: 10,
+    title: 'Kids Birthday Party',
+    location: 'Fun Zone',
+    category: 'birthday',
+    image: '/images/event10.jpg',
+    aspect: 'landscape',
+  },
+  {
+    id: 11,
+    title: 'Themed Birthday',
+    location: 'Party Palace',
+    category: 'birthday',
+    image: '/images/event11.jpg',
+    aspect: 'portrait',
+  },
+  {
+    id: 12,
+    title: 'Birthday Celebration',
+    location: 'Grand Ballroom',
+    category: 'birthday',
+    image: '/images/event12.jpg',
+    aspect: 'square',
   }
 ];
 

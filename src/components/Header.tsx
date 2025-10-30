@@ -57,9 +57,12 @@ const Header = () => {
         {/* Logo */}
         <Link href="/" className="flex-shrink-0">
           <img 
-            src="/images/mj_logo.png" 
+            src="/optimized-images/mj_logo.webp" 
             alt="MJ Decore Logo" 
             className="h-20 w-auto"
+            width={120}
+            height={80}
+            loading="lazy"
           />
         </Link>
         
@@ -178,7 +181,7 @@ const Header = () => {
                 <div className="space-y-1">
               <Link 
                 href="/" 
-                className="text-white hover:text-gold transition-colors py-2 block"
+                className="text-white hover:text-gold transition-colors py-3 text-lg block text-left"
                 onClick={(e) => {
                   setIsMenuOpen(false);
                   if (window.location.pathname === '/') {
@@ -191,7 +194,7 @@ const Header = () => {
               </Link>
               <Link 
                 href="/#about" 
-                className="text-white hover:text-gold transition-colors py-2 block"
+                className="text-white hover:text-gold transition-colors py-3 text-lg block text-left"
                 onClick={(e) => {
                   setIsMenuOpen(false);
                   if (window.location.pathname === '/') {
@@ -207,8 +210,15 @@ const Header = () => {
               </Link>
               <Link 
                 href="/portfolio" 
-                className="text-white hover:text-gold transition-colors py-3 text-lg block"
-                onClick={() => setIsMenuOpen(false)}
+                className="text-white hover:text-gold transition-colors py-3 text-lg block text-left"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsMenuOpen(false);
+                  // Add a small delay to ensure the menu is closed before navigation
+                  setTimeout(() => {
+                    window.location.href = '/portfolio';
+                  }, 100);
+                }}
               >
                 Portfolio
               </Link>
@@ -217,14 +227,19 @@ const Header = () => {
                 href="/#gallery"
                 className="text-white hover:text-gold transition-colors py-3 text-lg block text-left border-t border-gray-700 pt-4"
                 onClick={(e) => {
+                  e.preventDefault();
                   setIsMenuOpen(false);
-                  if (window.location.pathname === '/') {
-                    e.preventDefault();
-                    const element = document.getElementById('gallery');
-                    if (element) {
-                      element.scrollIntoView({ behavior: 'smooth' });
+                  // Add a small delay to ensure the menu is closed before scrolling
+                  setTimeout(() => {
+                    if (window.location.pathname === '/') {
+                      const element = document.getElementById('gallery');
+                      if (element) {
+                        element.scrollIntoView({ behavior: 'smooth' });
+                      }
+                    } else {
+                      window.location.href = '/#gallery';
                     }
-                  }
+                  }, 100);
                 }}
               >
                 Gallery
@@ -233,6 +248,7 @@ const Header = () => {
                 <button 
                   className="text-white hover:text-gold transition-colors py-3 text-lg w-full text-left flex justify-between items-center"
                   onClick={(e) => {
+                    e.preventDefault();
                     e.stopPropagation();
                     setIsServicesOpen(!isServicesOpen);
                   }}

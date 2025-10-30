@@ -29,8 +29,11 @@ export default function ServiceLayout({
           src={image}
           alt={title}
           fill
-          className="object-cover"
           priority
+          loading="eager"
+          quality={75}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center text-center px-4">
           <div>
