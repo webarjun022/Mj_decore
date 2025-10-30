@@ -9,7 +9,7 @@ const Header = dynamic(() => import('@/components/Header'), { ssr: false });
 const Hero = dynamic(() => import('@/components/Hero'), { ssr: false });
 const About = dynamic(() => import('@/components/About'), { ssr: false });
 const Gallery = dynamic(() => import('@/components/Gallery'), { ssr: false });
-const BookingForm = dynamic(() => import('@/components/BookingForm'), { ssr: false });
+const BookingForm = dynamic(() => import('@/components/BookingFormWrapper'), { ssr: false });
 const Footer = dynamic(() => import('@/components/Footer'), { ssr: false });
 
 export default function Home() {

@@ -1,8 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { FaCheckCircle } from 'react-icons/fa';
+
+// This ensures the component only renders on the client side
+const useIsClient = () => {
+  const [isClient, setIsClient] = useState(false);
+  
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+  
+  return isClient;
+};
 
 const BookingForm = () => {
   const [formData, setFormData] = useState({
@@ -30,14 +41,22 @@ const BookingForm = () => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    
-    // Reset form after submission
-    setTimeout(() => {
+    try {
+      const response = await fetch('/api/send-email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+      
+      setIsSubmitted(true);
+      
+      // Reset form after successful submission
       setFormData({
         name: '',
         email: '',
@@ -47,10 +66,26 @@ const BookingForm = () => {
         guestCount: '',
         message: '',
       });
-      setIsSubmitted(false);
-    }, 5000);
+      
+      // Reset submission status after 5 seconds
+      setTimeout(() => {
+        setIsSubmitted(false);
+      }, 5000);
+      
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      alert('There was an error sending your message. Please try again later.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
+  const isClient = useIsClient();
+  
+  if (!isClient) {
+    return null; // Or a loading state
+  }
+  
   return (
     <section id="book-now" className="py-20 bg-gradient-to-br from-navy to-navy/90 relative overflow-hidden">
       {/* Decorative Elements */}
